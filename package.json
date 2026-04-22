@@ -1,0 +1,26 @@
+{
+  "name": "ai-intelligence-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI News Wiki / Living Knowledge OS monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.js",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build:web": "npm run build --workspace=apps/web",
+    "build:packages": "npm run build --workspaces --if-present",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "format": "prettier --write \"**/*.{js,ts,json,md,yml,yaml}\"",
+    "typecheck": "npm exec --workspaces -- tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "prettier": "^3.2.4",
+    "eslint": "^8.56.0"
+  }
+}
